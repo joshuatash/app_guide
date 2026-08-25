@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Library Management System (ILMS) - Full App Guide</title>
+    
+<style>
+:root{
+    --navy:#0b1f3a;
+    --blue:#2563eb;
+    --blue-2:#3b82f6;
+    --cyan:#06b6d4;
+    --green:#10b981;
+    --red:#ef4444;
+    --gold:#f59e0b;
+    --bg:#f5f7fb;
+    --surface:#ffffff;
+    --surface-2:#f8fafc;
+    --text:#172033;
+    --muted:#64748b;
+    --line:#e5e7eb;
+    --shadow:0 12px 35px rgba(15,23,42,.08);
+    --shadow-sm:0 4px 16px rgba(15,23,42,.06);
+    --radius:18px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+    margin:0;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 10% 0%,rgba(37,99,235,.07),transparent 28rem),
+      var(--bg);
+    line-height:1.7;
+}
+body:before{
+    content:"";
+    position:fixed;
+    inset:0 0 auto 0;
+    height:3px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));
+    z-index:2000;
+}
+
+/* Navigation */
+nav{
+    position:fixed;
+    top:3px;left:0;right:0;
+    height:70px;
+    padding:0 28px;
+    display:flex;
+    align-items:center;
+    gap:28px;
+    background:rgba(11,31,58,.94);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    box-shadow:0 8px 30px rgba(2,8,23,.16);
+    z-index:1000;
+}
+.nav-brand{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:#fff;
+    font-weight:800;
+    letter-spacing:.2px;
+    font-size:1.05rem;
+}
+.nav-brand:before{
+    content:"";
+    display:block;
+    width:40px;height:40px;
+    flex:0 0 40px;
+    border-radius:11px;
+    background:url("java/ILMS2.png") center/contain no-repeat;
+    box-shadow:0 6px 18px rgba(37,99,235,.25);
+}
+.nav-links{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    margin:0;padding:0;
+    overflow-x:auto;
+    white-space:nowrap;
+    scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:9px 12px;
+    border-radius:9px;
+    font-size:.83rem;
+    font-weight:600;
+    transition:.2s ease;
+}
+.nav-links a:hover,.nav-links a.active{
+    color:#fff;
+    background:rgba(255,255,255,.1);
+}
+
+/* Hero */
+header{
+    position:relative;
+    overflow:hidden;
+    padding:155px 24px 95px;
+    text-align:center;
+    color:#fff;
+    background:
+      radial-gradient(circle at 15% 25%,rgba(6,182,212,.24),transparent 24rem),
+      radial-gradient(circle at 85% 15%,rgba(59,130,246,.28),transparent 25rem),
+      linear-gradient(135deg,#07182f 0%,#0b2a55 48%,#123d78 100%);
+}
+header:after{
+    content:"";
+    position:absolute;
+    width:520px;height:520px;
+    right:-190px;bottom:-300px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.018);
+}
+header h1{
+    position:relative;
+    z-index:1;
+    max-width:950px;
+    margin:0 auto 16px;
+    font-size:clamp(2.1rem,5vw,4rem);
+    line-height:1.08;
+    letter-spacing:-1.8px;
+}
+header p{
+    position:relative;
+    z-index:1;
+    max-width:680px;
+    margin:0 auto;
+    color:#dbeafe;
+    font-size:1.12rem;
+}
+header p:after{
+    content:" • Professional User Documentation";
+    color:#67e8f9;
+}
+
+/* Main layout */
+.container{
+    width:min(1180px,calc(100% - 36px));
+    margin:-42px auto 70px;
+    position:relative;
+    z-index:2;
+}
+.container:before{
+    content:"12 modules • Complete system guide";
+    display:block;
+    width:max-content;
+    max-width:100%;
+    margin:0 auto 28px;
+    padding:9px 16px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:rgba(255,255,255,.88);
+    color:var(--muted);
+    font-size:.78rem;
+    font-weight:700;
+    box-shadow:var(--shadow-sm);
+}
+
+.section-card{
+    position:relative;
+    margin:0 0 22px;
+    padding:34px 38px;
+    background:rgba(255,255,255,.96);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    scroll-margin-top:90px;
+    overflow:hidden;
+}
+.section-card:before{
+    content:"";
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:4px;
+    background:linear-gradient(180deg,var(--blue),var(--cyan));
+}
+.section-card:hover{
+    box-shadow:var(--shadow);
+    transform:translateY(-1px);
+    transition:.2s ease;
+}
+.section-card h2{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0 0 22px;
+    padding:0 0 16px;
+    color:var(--navy);
+    font-size:clamp(1.35rem,2vw,1.7rem);
+    line-height:1.25;
+    border-bottom:1px solid var(--line);
+}
+.section-card h2:before{
+    content:"";
+    flex:0 0 9px;
+    height:30px;
+    border-radius:8px;
+    background:linear-gradient(180deg,var(--blue),var(--cyan));
+}
+.section-card h3{
+    margin:25px 0 9px;
+    color:#1d4ed8;
+    font-size:1.03rem;
+    letter-spacing:.1px;
+}
+.section-card p,.section-card li{
+    color:#475569;
+    font-size:.96rem;
+}
+.section-card p{margin:0 0 12px}
+.section-card ul{margin:8px 0 18px;padding-left:22px}
+.section-card li{margin:8px 0}
+.section-card li::marker{color:#3b82f6}
+.section-card strong{color:#172033}
+.section-card ul ul{
+    margin-top:7px;
+    margin-bottom:6px;
+}
+
+/* Make important sections visually distinct */
+#section-4:after{
+    content:"CORE MODULE";
+    position:absolute;
+    top:28px;right:30px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#eff6ff;
+    color:#2563eb;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.7px;
+}
+#section-10:after{
+    content:"EXPORT & ANALYTICS";
+    position:absolute;
+    top:28px;right:30px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#ecfeff;
+    color:#0891b2;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.7px;
+}
+
+/* Support */
+.support-card{
+    color:#fff;
+    background:
+      radial-gradient(circle at 85% 15%,rgba(6,182,212,.2),transparent 20rem),
+      linear-gradient(135deg,#0b1f3a,#123d78);
+    border-color:rgba(255,255,255,.08);
+    box-shadow:0 18px 45px rgba(11,31,58,.2);
+}
+.support-card:before{background:linear-gradient(180deg,#22d3ee,#10b981)}
+.support-card h2{
+    color:#fff;
+    border-bottom-color:rgba(255,255,255,.15);
+}
+.support-card h2:before{background:linear-gradient(180deg,#22d3ee,#10b981)}
+.support-card p,.support-card li{color:#dbeafe}
+.support-card strong{color:#67e8f9}
+.support-card li::marker{color:#22d3ee}
+
+/* Footer */
+footer{
+    padding:35px 20px 50px;
+    text-align:center;
+    color:#64748b;
+    font-size:.88rem;
+}
+footer p{margin:0}
+
+/* Reading progress */
+.progress{
+    position:fixed;
+    top:3px;left:0;
+    height:3px;
+    width:0;
+    background:linear-gradient(90deg,#22d3ee,#3b82f6,#10b981);
+    z-index:2100;
+}
+
+/* Mobile */
+@media(max-width:900px){
+    nav{height:64px;padding:0 15px;gap:14px}
+    .nav-brand{font-size:.9rem}
+    .nav-brand:before{width:32px;height:32px;border-radius:9px}
+    .nav-links a{font-size:.76rem;padding:8px 9px}
+    header{padding:125px 20px 75px}
+    .container{width:min(100% - 22px,760px);margin:-28px auto 45px}
+    .section-card{padding:27px 23px}
+    #section-4:after,#section-10:after{display:none}
+}
+@media(max-width:560px){
+    .nav-brand{display:none}
+    nav{padding-left:10px}
+    header h1{font-size:2rem;letter-spacing:-.8px}
+    header p{font-size:.95rem}
+    .container:before{font-size:.7rem}
+    .section-card{padding:24px 19px;border-radius:14px}
+    .section-card h2{font-size:1.3rem}
+    .section-card p,.section-card li{font-size:.92rem}
+}
+
+/* ===== SIDEBAR NAVIGATION ===== */
+nav{
+    position:fixed;
+    top:0;left:0;bottom:0;
+    width:270px;
+    height:100vh;
+    padding:26px 16px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:22px;
+    background:linear-gradient(180deg,#07182f 0%,#0b1f3a 55%,#0c2749 100%);
+    border-right:1px solid rgba(255,255,255,.08);
+    box-shadow:8px 0 30px rgba(2,8,23,.14);
+    z-index:1000;
+    overflow:hidden;
+}
+.nav-brand{
+    flex:0 0 auto;
+    padding:0 9px 20px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+.nav-brand:after{
+    content:"Library Management System";
+    display:block;
+    margin:8px 0 0 47px;
+    color:#94a3b8;
+    font-size:.7rem;
+    font-weight:500;
+}
+.nav-links{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    width:100%;
+    overflow-y:auto;
+    overflow-x:hidden;
+    white-space:normal;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+.nav-links::-webkit-scrollbar{width:4px}
+.nav-links::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.18);
+    border-radius:10px;
+}
+.nav-links a{
+    position:relative;
+    display:flex;
+    align-items:center;
+    min-height:43px;
+    padding:10px 12px;
+    border-radius:10px;
+    color:#b9c6d8;
+    font-size:.84rem;
+    font-weight:600;
+    text-decoration:none;
+    transition:.2s ease;
+}
+.nav-links a:hover{
+    color:#fff;
+    background:rgba(255,255,255,.07);
+    transform:translateX(2px);
+}
+.nav-links a.active{
+    color:#fff;
+    background:linear-gradient(90deg,rgba(37,99,235,.35),rgba(6,182,212,.12));
+    box-shadow:inset 3px 0 0 #38bdf8;
+}
+.nav-links a.active:before{
+    content:"";
+    width:6px;height:6px;
+    margin-right:9px;
+    border-radius:50%;
+    background:#38bdf8;
+    box-shadow:0 0 10px #38bdf8;
+}
+.nav-links a:not(.active):before{
+    content:"";
+    width:6px;height:6px;
+    margin-right:9px;
+    border-radius:50%;
+    background:#475569;
+}
+
+/* Page offset for sidebar */
+body{padding-left:270px}
+header{
+    margin-left:0;
+    padding-top:120px;
+}
+.container{
+    width:min(1180px,calc(100% - 36px));
+}
+
+/* Sidebar mobile mode */
+@media(max-width:900px){
+    nav{
+        width:235px;
+        transform:translateX(-100%);
+        transition:transform .25s ease;
+    }
+    nav.open{transform:translateX(0)}
+    body{padding-left:0}
+    header{padding-top:115px}
+    .sidebar-toggle{
+        display:grid !important;
+    }
+}
+
+/* Toggle button */
+.sidebar-toggle{
+    display:none;
+    position:fixed;
+    top:16px;
+    left:16px;
+    width:42px;height:42px;
+    place-items:center;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:11px;
+    background:#0b1f3a;
+    color:#fff;
+    font-size:1.25rem;
+    cursor:pointer;
+    z-index:1200;
+    box-shadow:0 8px 25px rgba(2,8,23,.2);
+}
+@media(max-width:560px){
+    header{padding-top:105px}
+    .container{width:calc(100% - 22px)}
+}
+
+</style>
+
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Open navigation">☰</button>
+<div class="progress id="readingProgress"></div>
+
+    <!-- Top Navigation Bar -->
+    <nav>
+        <div class="nav-brand">ILMS Guide</div>
+        <ul class="nav-links">
+            <li><a href="#section-1">1. Login</a></li>
+            <li><a href="#section-2">2. Register</a></li>
+            <li><a href="#section-3">3. Forgot Password</a></li>
+            <li><a href="#section-4">4. Dashboard</a></li>
+            <li><a href="#section-5">5. Students</a></li>
+            <li><a href="#section-6">6. Books</a></li>
+            <li><a href="#section-7">7. Issuing</a></li>
+            <li><a href="#section-8">8. Return</a></li>
+            <li><a href="#section-9">9. Overdue</a></li>
+            <li><a href="#section-10">10. Reports</a></li>
+            <li><a href="#section-11">11. Settings</a></li>
+            <li><a href="#section-12">12. Support</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Integrated Library Management System (ILMS)</h1>
+        <p>Complete Application Guide & Documentation</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. Login Form Guide -->
+        <div id="section-1" class="section-card">
+            <h2>1. Login Form Guide</h2>
+            <h3>Overview & Purpose</h3>
+            <p>The Login form is the secure gateway to the Integrated Library Management System (ILMS). It verifies user credentials against the database before granting access to the main dashboard.</p>
+            <h3>How to Use</h3>
+            <ul>
+                <li><strong>Logging In:</strong> Type your registered User Name and Password into their respective fields. Click the Login button (or press the Enter key while in the password field) to access the system. If successful, the main ILMS dashboard opens.</li>
+                <li><strong>Creating a New Account:</strong> Click the New button. You will be prompted to enter the secure master administrator password (ILMS). Once verified, the New Account form opens.</li>
+                <li><strong>Recovering a Forgotten Password:</strong> Click the Forgot Password button to open the password recovery window.</li>
+                <li><strong>Exiting the Application:</strong> Click the red X button in the top corner and confirm your choice to completely close the software.</li>
+            </ul>
+        </div>
+
+        <!-- 2. New Account Registration Form Guide -->
+        <div id="section-2" class="section-card">
+            <h2>2. New Account Registration Form Guide</h2>
+            <h3>Overview & Purpose</h3>
+            <p>The New Account Registration form allows new users to create an authorized profile within the Integrated Library Management System (ILMS). It features strict password requirements and an email verification step using a One-Time Password (OTP) to ensure secure account creation.</p>
+            <h3>How to Use</h3>
+            <ul>
+                <li><strong>Entering Details:</strong> Type your desired User Name, Password, and Email Address into the appropriate fields. Note that your password must be at least 5 characters long and include a mix of letters and numbers.</li>
+                <li><strong>Email Verification (OTP):</strong>
+                    <ul>
+                        <li>Click the Send OTP button (or press Enter in the email field) to generate and email a 6-digit verification code to your address. The code remains valid for 5 minutes.</li>
+                        <li>Enter the received code into the Verify OTP field and click Verify OTP (or press Enter).</li>
+                        <li>If you did not receive the email, click Resend OTP to generate a fresh code. Once verified successfully, the OTP inputs lock, and the Register button becomes active.</li>
+                    </ul>
+                </li>
+                <li><strong>Completing Registration:</strong> Click the Register button (or press Enter while inside the password field). The system validates your information, checks if the username is already taken, saves your details to the database, logs the activity, sends a confirmation email containing your login details, and redirects you back to the main Login page.</li>
+                <li><strong>Returning to Login:</strong> Click the X button in the top corner at any time to close the registration form and return to the login screen.</li>
+            </ul>
+        </div>
+
+        <!-- 3. Forgot Password Form Guide -->
+        <div id="section-3" class="section-card">
+            <h2>3. Forgot Password Form Guide</h2>
+            <h3>Overview & Purpose</h3>
+            <p>The Forgot Password form allows users to recover and securely reset their account credentials in the Integrated Library Management System (ILMS) if they forget their password. It uses an email verification step with a time-sensitive One-Time Password (OTP) to verify identity before allowing a password change.</p>
+            <h3>How to Use</h3>
+            <ul>
+                <li><strong>Requesting an OTP:</strong>
+                    <ul>
+                        <li>Type your registered email address into the Enter Your Email field.</li>
+                        <li>Click the Send OTP button. The system checks if your email is registered, automatically detects your username, and emails you a 6-digit verification code.</li>
+                    </ul>
+                </li>
+                <li><strong>Verifying the OTP:</strong>
+                    <ul>
+                        <li>Check your email inbox for the 6-digit code (which remains valid for 5 minutes).</li>
+                        <li>Enter the code into the Verify OTP field and click Confirm OTP. Once verified successfully, the OTP inputs lock.</li>
+                    </ul>
+                </li>
+                <li><strong>Resetting Your Password:</strong>
+                    <ul>
+                        <li>Enter your New Password and re-type it in the Confirm Password field.</li>
+                        <li>Ensure your new password is at least 5 characters long and contains a mix of both letters and numbers.</li>
+                        <li>Click the Change Password button. The system updates your password, logs the activity, sends a confirmation email containing your updated credentials, and returns you to the Login screen.</li>
+                    </ul>
+                </li>
+                <li><strong>Returning to Login:</strong> Click the X button in the top corner at any time to cancel the recovery process and go back to the main login page.</li>
+            </ul>
+        </div>
+
+        <!-- 4. Dashboard Features Guide -->
+        <div id="section-4" class="section-card">
+            <h2>4. Dashboard Features Guide</h2>
+            <h3>Overview & Purpose</h3>
+            <p>The Dashboard serves as the central command hub of the Integrated Library Management System (ILMS). It features a structured sidebar navigation system, real-time metrics cards, an automated quote shuffler, and a live activity audit log to monitor daily library operations.</p>
+            <h3>Key Features</h3>
+            <ul>
+                <li><strong>Sidebar Navigation:</strong>
+                    <ul>
+                        <li><strong>HOME:</strong> Returns you to the main dashboard overview panel.</li>
+                        <li><strong>Student Management:</strong> Opens the interface for managing student records, profiles, and contact details.</li>
+                        <li><strong>Book Management:</strong> Accesses the cataloging module to add, update, search, or remove books.</li>
+                        <li><strong>Book Issuing:</strong> Opens the form for checking out books to students.</li>
+                        <li><strong>Book Return:</strong> Manages the return process for borrowed books.</li>
+                        <li><strong>Overdue Books:</strong> Displays a filtered view or count of items past their due date.</li>
+                        <li><strong>Reports:</strong> Generates system and operational summaries.</li>
+                        <li><strong>Need Help! / Settings:</strong> Provides user assistance, configuration tools, and system preferences.</li>
+                        <li><strong>LOGOUT:</strong> Safely ends the current user session and returns to the login interface.</li>
+                    </ul>
+                </li>
+                <li><strong>Live Metrics & Statistics Panels:</strong>
+                    <ul>
+                        <li>Tracks and displays real-time operational numbers including Total Students, Available Books, Borrowed Books, Overdue Books, and Library Administrators.</li>
+                        <li>Dynamic layout updates automatically reflecting live database figures.</li>
+                    </ul>
+                </li>
+                <li><strong>Real-Time Date, Time & Day Indicators:</strong>
+                    <ul>
+                        <li>Features dedicated circular indicator panels for the current clock time, calendar date, and day of the week, updating continuously in the background.</li>
+                    </ul>
+                </li>
+                <li><strong>Dynamic Quote Shuffler:</strong>
+                    <ul>
+                        <li>Automatically rotates through a curated collection of educational, motivational, and literary quotes at regular intervals to inspire users on the home screen.</li>
+                    </ul>
+                </li>
+                <li><strong>Activity Log & Audit Trail:</strong>
+                    <ul>
+                        <li>Maintains a live table displaying up to the last 300 system actions (such as book checkouts, returns, and administrative updates), recording timestamps, activity types, student names, book titles, and specific details.</li>
+                        <li>Includes a clear log function for maintaining system logs.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 5. Student Registration & Entry -->
+        <div id="section-5" class="section-card">
+            <h2>5. Student Registration & Entry (Student Management)</h2>
+            <ul>
+                <li><strong>Manual Add:</strong> Input a student's unique code, full name, class (e.g., S.1 to S.6), and stream (e.g., Brown, Orange) using form fields and drop-down menus.</li>
+                <li><strong>Automatic Formatting:</strong> Automatically capitalizes all text entries so your records remain neat and uniform.</li>
+                <li><strong>Duplicate Prevention:</strong> Automatically checks the database when saving to ensure a student code isn't entered twice, instantly alerting you if there's a conflict.</li>
+                <li><strong>Form Reset:</strong> A quick reset option to clear all input fields and start fresh.</li>
+            </ul>
+            <h3>Bulk Excel Import</h3>
+            <ul>
+                <li><strong>File Browser:</strong> Click a Browse button to open your computer files and select an existing Excel spreadsheet containing student lists.</li>
+                <li><strong>Path Display:</strong> Shows the selected file path on screen so you can verify you have the right document before importing.</li>
+                <li><strong>Batch Upload:</strong> Reads the spreadsheet rows and columns in the background to automatically register an entire class or school list into the database all at once, saving hours of manual typing.</li>
+            </ul>
+            <h3>Live Student Directory & Table</h3>
+            <ul>
+                <li><strong>Tabular Grid View:</strong> Displays all registered students in a clean, organized table showing their Student Code, Name, Class, and Stream.</li>
+                <li><strong>Read-Protections:</strong> The table locks individual cells to prevent accidental edits directly on the grid, keeping data secure.</li>
+                <li><strong>Live Counter:</strong> A dedicated statistics panel (Total Students) that updates in real-time as students are added, deleted, or imported.</li>
+            </ul>
+            <h3>Search & Filter</h3>
+            <ul>
+                <li><strong>Instant Search Bar:</strong> Type a student's name or code into the search box to instantly narrow down the table and find specific records without endless scrolling.</li>
+            </ul>
+            <h3>Record Maintenance (Update & Delete)</h3>
+            <ul>
+                <li><strong>Quick Selection:</strong> Click on any student row in the table to automatically pull their details back into the form fields.</li>
+                <li><strong>Update Records:</strong> Modify information (like changing a student's class or fixing a spelling mistake) and save the changes instantly.</li>
+                <li><strong>Delete Records:</strong> Remove a student from the system when they leave or graduate.</li>
+            </ul>
+            <h3>Security & Audit Logging</h3>
+            <ul>
+                <li><strong>Automatic Activity Tracking:</strong> Every time a major action occurs (such as registering a new student), the system quietly logs the event in the background with timestamps and administrator details to maintain a reliable audit trail.</li>
+            </ul>
+        </div>
+
+        <!-- 6. Book Registration & Entry -->
+        <div id="section-6" class="section-card">
+            <h2>6. Book Registration & Entry (Book Management)</h2>
+            <ul>
+                <li><strong>Manual Add:</strong> Enter a unique book number, pick a subject category from a drop-down list (such as Mathematics, English, Physics, Chemistry, etc.), and type in the title, author, publisher, edition, and shelf number.</li>
+                <li><strong>Action Buttons:</strong> Quickly save new books, update existing details, remove outdated entries, or view the complete catalog.</li>
+            </ul>
+            <h3>Bulk Excel Spreadsheet Import</h3>
+            <ul>
+                <li><strong>File Browser:</strong> Click a Browse button to open your computer files and select an existing spreadsheet (.xls) containing a list of books.</li>
+                <li><strong>Path Verification:</strong> Displays the chosen file path on screen so you can confirm you selected the correct document before processing the upload.</li>
+                <li><strong>Batch Import:</strong> Upload an entire library inventory in one go, saving hours of manual data entry.</li>
+            </ul>
+            <h3>Live Inventory Directory & Counter</h3>
+            <ul>
+                <li><strong>Organized Table View:</strong> Displays all books in a clean, read-only grid showing columns for Book Number, Category, Title, Author, Publisher, Edition, and Shelf Number.</li>
+                <li><strong>Total Books Counter:</strong> Features a dedicated real-time counter panel at the top of the screen that updates automatically as books are added, removed, or imported.</li>
+            </ul>
+            <h3>Instant Search & Discovery</h3>
+            <ul>
+                <li><strong>Live Search Bar:</strong> Type any keyword (such as a book title, author, or book number) into the search box to instantly filter the table and find books on the shelf without endless scrolling.</li>
+            </ul>
+            <h3>Record Maintenance (Update, Delete, Reset)</h3>
+            <ul>
+                <li><strong>Quick Selection:</strong> Click on any row in the book table to automatically load that book's details back into the input forms for quick editing or removal.</li>
+                <li><strong>Reset Option:</strong> A dedicated reset button to clear out fields or reset inventory views when needed.</li>
+            </ul>
+        </div>
+
+        <!-- 7. Book Issuing -->
+        <div id="section-7" class="section-card">
+            <h2>7. Book Issuing</h2>
+            <h3>Student Verification & Details</h3>
+            <ul>
+                <li><strong>Student Code Lookup:</strong> Enter a student's unique code and click the Find button (or press Enter) to automatically pull up and verify their information.</li>
+                <li><strong>Auto-Populate Fields:</strong> Instantly fills in the student's name, class, and stream to ensure loans are assigned accurately.</li>
+            </ul>
+            <h3>Interactive Book Search & Auto-Completion</h3>
+            <ul>
+                <li><strong>Smart Dropdown Search:</strong> Type any keyword into the editable Search Book box to instantly query the database for matching titles.</li>
+                <li><strong>Live Status Indicator:</strong> Displays book details (Title, Author, Category, and Book Number) automatically upon selection, while keeping track of availability.</li>
+            </ul>
+            <h3>Scheduling & Confirmation</h3>
+            <ul>
+                <li><strong>Date Pickers:</strong> Easily set both the Issue Date and expected Return Date using intuitive calendar components.</li>
+                <li><strong>Confirmation Action:</strong> Securely record the transaction into the system by clicking the Confirm button, updating inventory counts instantly.</li>
+            </ul>
+            <h3>Real-Time Directory & Search Sorting</h3>
+            <ul>
+                <li><strong>Issued Books Table:</strong> Displays a complete, color-coded grid containing all active student book loans, showing student codes, names, classes, titles, and due dates.</li>
+                <li><strong>Live Table Filtering:</strong> Type into the main Search Student field at the top to filter the table instantly by any parameter without reloading.</li>
+            </ul>
+            <h3>Management & History Utilities</h3>
+            <ul>
+                <li><strong>Total Books Counter:</strong> A dedicated indicator box displaying the total number of currently issued books in real time.</li>
+                <li><strong>Borrow History:</strong> Quick access to past circulation logs via the Borrow History button to review previous student checkouts and returns.</li>
+            </ul>
+        </div>
+
+        <!-- 8. Book Return -->
+        <div id="section-8" class="section-card">
+            <h2>8. Book Return</h2>
+            <h3>Student & Loan Information Auto-Population</h3>
+            <ul>
+                <li><strong>Table Selection Binding:</strong> Clicking any row in the active records table automatically populates all corresponding text fields and dropdowns on the control panel.</li>
+                <li><strong>Locked Profile Fields:</strong> Automatically fills in and secures student details (Student Code, Student Name, Class, and Stream) to prevent accidental alterations during the return procedure.</li>
+            </ul>
+            <h3>Book Metadata & Identification</h3>
+            <ul>
+                <li><strong>Comprehensive Book Details:</strong> Instantly displays specific publication and inventory data for the selected loan entry, including Book Title, Author, Category, and Book Number.</li>
+                <li><strong>Read-Only Security:</strong> Field properties are locked against manual typing to ensure data integrity during processing.</li>
+            </ul>
+            <h3>Circulation Dates & Dynamic Due Days</h3>
+            <ul>
+                <li><strong>Calendar Tracking:</strong> Displays the original Issue Date and Return Date using integrated, date-picker components.</li>
+                <li><strong>Color-Coded Overdue Indicator:</strong> Automatically calculates and displays remaining due days in deep green for timely returns or bold red for overdue loans.</li>
+            </ul>
+            <h3>Action Management & History Controls</h3>
+            <ul>
+                <li><strong>Confirm Return:</strong> Submits the return action, processing the item back into the system inventory.</li>
+                <li><strong>Borrowed Books View:</strong> Toggles the main table to display currently active student loans awaiting return.</li>
+                <li><strong>Return History:</strong> Switches data views to review past completed book returns and archive records.</li>
+                <li><strong>Clear History:</strong> Clears displayed log entries when administrative permissions allow.</li>
+            </ul>
+            <h3>Real-Time Directory & Search Sorting</h3>
+            <ul>
+                <li><strong>Live Table Filtering:</strong> Type any search keyword into the top Search Student bar to instantly filter records across student codes, names, classes, streams, titles, and categories.</li>
+                <li><strong>Dynamic Total Counter:</strong> A dedicated counter box (TOTAL BORROWED) updates in real time to reflect the exact number of active or filtered records currently visible in the grid.</li>
+            </ul>
+        </div>
+
+        <!-- 9. Overdue Books -->
+        <div id="section-9" class="section-card">
+            <h2>9. Overdue Books</h2>
+            <h3>Automated Overdue Tracking & Calculation</h3>
+            <ul>
+                <li><strong>What it does:</strong> Automatically scans the system database to identify all books that have passed their scheduled return date, filtering out active or on-time loans so administrators focus only on past-due items.</li>
+                <li><strong>How to use it:</strong> The system performs this evaluation automatically whenever the module opens. It calculates the exact number of days each book is overdue and displays the count in the Due Days column.</li>
+            </ul>
+            <h3>Real-Time Search & Instant Filtering</h3>
+            <ul>
+                <li><strong>What it does:</strong> Allows you to quickly locate specific students or books within the overdue list without scrolling through endless records.</li>
+                <li><strong>How to use it:</strong> Type a student's name, student code, class, stream, or book title into the Search Student box. The table filters matching records instantly as you type.</li>
+            </ul>
+            <h3>Live Overdue Counter Badge</h3>
+            <ul>
+                <li><strong>What it does:</strong> Keeps a precise tally of all active overdue items, updating dynamically whether you are viewing the full list or a filtered search result.</li>
+                <li><strong>How to use it:</strong> Monitor the TOTAL DUE BOOKS summary box at the top right of the screen for an immediate, at-a-glance count of total infractions.</li>
+            </ul>
+            <h3>Secure Data Grid & Read-Only Protection</h3>
+            <ul>
+                <li><strong>What it does:</strong> Displays nine structured columns of detailed circulation information (Student Code, Name, Class, Stream, Book Title, Author, Category, Book No, and Due Days) while locking the data cells to prevent accidental edits.</li>
+                <li><strong>How to use it:</strong> Review records directly from the grid. Because the data is secured against manual typing, record integrity is completely maintained.</li>
+            </ul>
+            <h3>Manual Data Refresh</h3>
+            <ul>
+                <li><strong>What it does:</strong> Forces the system to re-query the database to pull the most up-to-date return statuses and clear out items that have recently been brought back.</li>
+                <li><strong>How to use it:</strong> Click the View button at the bottom of the window whenever you want to refresh the overdue list and confirm updates with the notification prompt.</li>
+            </ul>
+        </div>
+
+        <!-- 10. Reports -->
+        <div id="section-10" class="section-card">
+            <h2>10. Reports</h2>
+            <ul>
+                <li><strong>Header Section:</strong> Displays the official library portal title alongside the system logo and a live Total Records counter box in the top-right corner, which automatically shows how many items are currently listed in your report.</li>
+                <li><strong>Report Category Section:</strong> Contains a dropdown menu where you can choose the specific type of information you want to pull (such as All Students, All Books, Books Currently Borrowed, Returned Books, Overdue Books, Activity Log, or Most Borrowed Books), paired with a button to generate the report.</li>
+                <li><strong>Filters Section:</strong> A dedicated panel featuring dropdowns for student Streams and Classes, alongside calendar date pickers for From and To date boundaries.</li>
+                <li><strong>Data Table:</strong> A large, central table that displays all the retrieved report details—such as identification numbers, student names, classes, book titles, categories, issue/due dates, statuses, and overdue counts.</li>
+                <li><strong>Action & Export Toolbar:</strong> A row of buttons located at the bottom of the form for saving or sharing your data.</li>
+            </ul>
+            <h3>How to Use the Form</h3>
+            <ul>
+                <li><strong>Generate a Report:</strong>
+                    <ul>
+                        <li>Click the Report Type dropdown and select what you want to view (for example, Overdue Books).</li>
+                        <li>Click the Generate Report button to load all matching records into the main table.</li>
+                    </ul>
+                </li>
+                <li><strong>Filter the Results:</strong>
+                    <ul>
+                        <li>To narrow down the data, select a specific class (e.g., S.1 through S.6) or stream (BROWN or ORANGE).</li>
+                        <li>To check records within a specific timeframe, use the From and To date choosers.</li>
+                        <li>Click Apply Filters to update the table based on your choices.</li>
+                        <li>If you want to clear your filters and start over, click Reset Filters.</li>
+                    </ul>
+                </li>
+                <li><strong>Check Your Totals:</strong>
+                    <ul>
+                        <li>Glance at the Total Records box at the top right to verify the total number of entries matching your current view.</li>
+                    </ul>
+                </li>
+                <li><strong>Export and Share Data:</strong>
+                    <ul>
+                        <li>Once your report looks right, click Export PDF to save a clean, landscape-oriented document version to your computer.</li>
+                        <li>Click Export Excel or Export Word if you need the data in a spreadsheet or editable text document.</li>
+                        <li>Click Export Via Email to transmit the report directly.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 11. Settings -->
+        <div id="section-11" class="section-card">
+            <h2>11. Settings</h2>
+            <ul>
+                <li><strong>Header Bar:</strong> Displays the form title ("MANAGE LOGIN CREDENTIALS") along with a close/exit button ("X") in the top right corner.</li>
+                <li><strong>User Accounts Table:</strong> A central grid that displays all system users across three columns:
+                    <ul>
+                        <li><strong>User Name:</strong> The account identifier.</li>
+                        <li><strong>Password:</strong> A securely masked view displaying security dots to protect account privacy.</li>
+                        <li><strong>Email:</strong> The contact address linked to the user account.</li>
+                    </ul>
+                </li>
+                <li><strong>Action Buttons:</strong> Located alongside the table to let you manage your records:
+                    <ul>
+                        <li><strong>Display Button:</strong> Fetches and loads all active user accounts from the database into the table.</li>
+                        <li><strong>Delete Button:</strong> Removes a selected user account after administrative confirmation.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3>How to Use the Settings Form</h3>
+            <ul>
+                <li><strong>View System Users:</strong>
+                    <ul>
+                        <li>Open the Settings window from your main dashboard.</li>
+                        <li>Click the Display button to populate the table with all registered system usernames, masked passwords, and email addresses.</li>
+                    </ul>
+                </li>
+                <li><strong>Delete a User Account:</strong>
+                    <ul>
+                        <li>Click on a specific user row in the table to select the account you wish to remove.</li>
+                        <li>Click the Delete button.</li>
+                        <li>A security prompt will appear asking for the administrator password. Enter the correct administrative password and click OK to confirm the deletion.</li>
+                        <li>The table will automatically update to reflect the change.</li>
+                    </ul>
+                </li>
+                <li><strong>Return to the Dashboard:</strong>
+                    <ul>
+                        <li>Click the close ("X") button at the top right of the window.</li>
+                        <li>Confirm that you want to return to the dashboard when prompted, which will close the settings window.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 12. TECHNICAL SUPPORT & ASSISTANCE -->
+        <div id="section-12" class="section-card support-card">
+            <h2>12. TECHNICAL SUPPORT & ASSISTANCE</h2>
+            <p>If you encounter any issues during installation or operation, please reach out to the developer:</p>
+            <ul>
+                <li><strong>Developer:</strong> OKUTA JOSHUA TASH</li>
+                <li><strong>Email:</strong> okutajoshuatash256@gmail.com</li>
+                <li><strong>Phone:</strong> +256782486026</li>
+                <li><strong>WhatsApp:</strong> +256783486026</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Integrated Library Management System (ILMS). All rights reserved.</p>
+    </footer>
+
+
+<script>
+(function(){
+    const progress = document.getElementById('readingProgress');
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    function updateProgress(){
+        const scrollTop = window.scrollY;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (height > 0 ? (scrollTop / height) * 100 : 0) + '%';
+    }
+
+    function updateActive(){
+        let current = '';
+        sections.forEach(section => {
+            if(window.scrollY >= section.offsetTop - 150) current = section.id;
+        });
+        links.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+    }
+
+    window.addEventListener('scroll', function(){
+        updateProgress();
+        updateActive();
+    }, {passive:true});
+
+    updateProgress();
+    updateActive();
+
+
+const sidebar = document.querySelector('nav');
+const toggle = document.getElementById('sidebarToggle');
+
+if(toggle && sidebar){
+    toggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        toggle.textContent = sidebar.classList.contains('open') ? '×' : '☰';
+    });
+
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            if(window.innerWidth <= 900){
+                sidebar.classList.remove('open');
+                toggle.textContent = '☰';
+            }
+        });
+    });
+}
+
+})();
+</script>
+
+</body>
+</html>
